@@ -114,3 +114,7 @@ codesign -v dist/BiliTrans.app
 ```
 
 两项构建产物分别为 `dist/bili-trans` 与 `dist/BiliTrans.app`。Go 以 `CGO_ENABLED=0` 构建，运行时仅需 macOS 的系统库。菜单栏 Bundle 使用 Ad-hoc 签名。执行 `make clean` 可删除本项目的构建产物和 SwiftPM 缓存。
+
+## 协作入口
+
+Agent 从 [AGENTS.md](AGENTS.md) 开始。分支、预检和交付约定见 [开发流程](docs/development-workflow.md)。
