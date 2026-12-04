@@ -2,3 +2,10 @@
 /macos/MenuBar/.build/
 /macos/MenuBar/.swiftpm/
 .DS_Store
+
+/_local/
+.env
+.env.*
+!.env.example
+*.local.key
+*.local.pem
