@@ -3,9 +3,9 @@ import AppKit
 @MainActor
 final class MenuBuilder: NSObject, NSMenuDelegate {
     let menu = NSMenu()
-    private let summary = NSMenuItem()
-    private let model = NSMenuItem()
-    private let counts = NSMenuItem()
+    private let summary = StatusRow(weight: .semibold)
+    private let model = StatusRow()
+    private let counts = StatusRow()
     private let start: NSMenuItem
     private let restart: NSMenuItem
     private let stop: NSMenuItem
@@ -38,8 +38,7 @@ final class MenuBuilder: NSObject, NSMenuDelegate {
         menu.delegate = self
 
         for row in [summary, model, counts] {
-            row.isEnabled = false
-            menu.addItem(row)
+            menu.addItem(row.item)
         }
         addGroup([start, restart, stop])
         addGroup(copies)
@@ -55,14 +54,14 @@ final class MenuBuilder: NSObject, NSMenuDelegate {
 
     func update(health: Health?, haveConnections: Bool, loginEnabled: Bool, serviceBusy: Bool, doctorBusy: Bool) {
         if let health {
-            summary.title = "● 运行中 · \(health.listen)"
-            model.title = "模型：\(health.defaultModel ?? "–") · 并发 \(text(health.activeRequests))/\(text(health.maxConcurrency))"
-            counts.title = "累计请求：\(text(health.totalRequests)) · 重试：\(text(health.retriedRequests)) · 失败：\(text(health.failedRequests))"
+            summary.update("● 运行中 · \(health.listen)")
+            model.update("模型：\(health.defaultModel ?? "–") · 并发 \(text(health.activeRequests))/\(text(health.maxConcurrency))")
+            counts.update("累计请求：\(text(health.totalRequests)) · 重试：\(text(health.retriedRequests)) · 失败：\(text(health.failedRequests))")
         } else {
-            summary.title = "○ 代理未运行"
+            summary.update("○ 代理未运行")
         }
-        model.isHidden = health == nil
-        counts.isHidden = health == nil
+        model.item.isHidden = health == nil
+        counts.item.isHidden = health == nil
         start.isHidden = health != nil
         restart.isHidden = health == nil
         stop.isHidden = health == nil
@@ -83,5 +82,33 @@ final class MenuBuilder: NSObject, NSMenuDelegate {
 
     private func text<T>(_ value: T?) -> String {
         value.map { String(describing: $0) } ?? "–"
+    }
+}
+
+@MainActor
+private final class StatusRow {
+    let item = NSMenuItem()
+    private let container = NSView()
+    private let label = NSTextField(labelWithString: "")
+
+    init(weight: NSFont.Weight = .regular) {
+        label.font = .systemFont(ofSize: NSFont.systemFontSize(for: .regular), weight: weight)
+        label.textColor = .labelColor
+        label.autoresizingMask = [.width]
+        container.addSubview(label)
+        item.view = container
+        item.isEnabled = false
+    }
+
+    func update(_ title: String) {
+        item.title = title
+        label.stringValue = title
+        let size = label.fittingSize
+        let insets = NSEdgeInsets(top: 3, left: 26, bottom: 3, right: 16)
+        container.setFrameSize(NSSize(
+            width: ceil(size.width) + insets.left + insets.right,
+            height: ceil(size.height) + insets.top + insets.bottom
+        ))
+        label.frame = NSRect(x: insets.left, y: insets.bottom, width: ceil(size.width), height: ceil(size.height))
     }
 }
