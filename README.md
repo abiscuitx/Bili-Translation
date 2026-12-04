@@ -2,6 +2,13 @@
 
 在 macOS 上运行的本地 B 站翻译代理，提供 OpenAI 兼容 API 和原生菜单栏。默认仅监听 `127.0.0.1:18080`，通过 HTTPS 将翻译请求发送给 B 站 Index-Translate。Go 和 Swift 两端均使用系统工具链和标准库，无第三方依赖。
 
+## 项目与上游来源
+
+BiliTrans 独立维护 macOS 本地代理、CLI 和菜单栏。翻译模型和默认上游 API 由哔哩哔哩 Index-Translate 项目提供。 [BiliTrans 项目仓库](https://github.com/abiscuitx/Bili-Translation)
+
+- 模型介绍、在线体验与权重下载见 [Index-Translate 官方「开始使用」](https://index-translate.bilibili.com/site/home.html#%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8)
+- 模型发布、推理指南和 API 示例见 [Index-Translate 官方 GitHub 仓库](https://github.com/bilibili/Index-Translate)
+
 ## 三步快速上手
 
 需要 macOS 13 或更新版本、Go 1.22+ 和支持 macOS 13 的 SwiftPM（Xcode 或其命令行工具）。Apple Silicon 和 Intel 均可本机编译。
