@@ -14,7 +14,7 @@ import (
 	"bili-trans/internal/config"
 )
 
-const Version = "0.1.0"
+const Version = "0.1.1"
 
 var models = [...]string{"Index-Translate-35B-A3B", "Index-Translate-9B", "Index-Translate-2B", "Index-Nailong-9B"}
 

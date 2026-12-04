@@ -22,11 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.autosaveName = "BiliTrans.status"
         statusItem = item
         item.menu = builder.menu
-        let image = NSImage(systemSymbolName: "character.bubble", accessibilityDescription: "BiliTrans")
-            ?? NSImage(systemSymbolName: "globe", accessibilityDescription: "BiliTrans")
-        image?.isTemplate = true
-        item.button?.image = image
-        if image == nil { item.button?.title = "译" }
+        item.button?.image = MenuBarIcon.make()
         render()
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
@@ -65,8 +61,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func render() {
-        statusItem?.button?.alphaValue = health == nil ? 0.45 : 1
-        statusItem?.button?.toolTip = health == nil ? "BiliTrans · 代理未运行" : "BiliTrans · 代理运行中"
+        let status = health == nil ? "BiliTrans · 代理未运行" : "BiliTrans · 代理运行中"
+        statusItem?.button?.alphaValue = health == nil ? 0.72 : 1
+        statusItem?.button?.toolTip = status
+        statusItem?.button?.setAccessibilityLabel(status)
         builder.update(health: health, haveConnections: connections != nil, loginEnabled: loginEnabled,
                        serviceBusy: serviceBusy, doctorBusy: doctorBusy)
     }
