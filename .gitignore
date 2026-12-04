@@ -1,0 +1,4 @@
+/dist/
+/macos/MenuBar/.build/
+/macos/MenuBar/.swiftpm/
+.DS_Store
