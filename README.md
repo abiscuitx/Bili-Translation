@@ -1,6 +1,18 @@
-# bili-trans
+<p align="center">
+  <img src="Bili-Translation.png" width="104" height="104" alt="BiliTrans 应用图标">
+</p>
+
+<h1 align="center">BiliTrans</h1>
+
+<p align="center">
+  <a href="#三步快速上手">快速上手</a> ·
+  <a href="#客户端配置">客户端配置</a> ·
+  <a href="#项目与上游来源">上游来源</a>
+</p>
 
 在 macOS 上运行的本地 B 站翻译代理，提供 OpenAI 兼容 API 和原生菜单栏。默认仅监听 `127.0.0.1:18080`，通过 HTTPS 将翻译请求发送给 B 站 Index-Translate。Go 和 Swift 两端均使用系统工具链和标准库，无第三方依赖。
+
+![BiliTrans 菜单栏示意，展示服务状态、复制连接配置和 Doctor](docs/images/menubar-preview.png)
 
 ## 项目与上游来源
 
@@ -33,7 +45,9 @@ BiliTrans 独立维护 macOS 本地代理、CLI 和菜单栏。翻译模型和�
 
 图标变暗时代理离线，可从菜单启动服务。菜单可复制客户端配置、运行 Doctor、打开日志和配置文件。勾选“开机启动菜单栏图标”后，下次登录会启动菜单栏 App。后台 Go 服务由独立的 LaunchAgent 管理。
 
-## 沉浸式翻译
+## 客户端配置
+
+### 沉浸式翻译
 
 在扩展设置的翻译服务中选择 **OpenAI**，使用自定义 API Key，在更多设置中填写自定义 API 地址。模型选择自定义并输入下表的 ID。
 
@@ -45,7 +59,7 @@ BiliTrans 独立维护 macOS 本地代理、CLI 和菜单栏。翻译模型和�
 
 保存后打开一个外文网页，使用沉浸式翻译扩展启动翻译。菜单栏“复制沉浸式翻译 API 地址”提供完整请求地址。 [沉浸式翻译 OpenAI 配置文档](https://immersivetranslate.com/en/docs/services/openai/)
 
-## VS Code Markdown Translation Preview
+### VS Code Markdown Translation Preview
 
 安装 `yhay81.markdown-translation-preview`，把以下字段合并到 VS Code 用户的 `settings.json`。
 
@@ -60,7 +74,7 @@ BiliTrans 独立维护 macOS 本地代理、CLI 和菜单栏。翻译模型和�
 
 打开 `.md` 文件，点击编辑器右上角地球图标 **Open Translation Preview to the Side**。预览工具栏可切换 **Source**（原文）、**Side by side**（双语）和 **Translation**（译文）。当前插件支持本机免 Key。如果首次弹出 **Set API Key**，填 `index`。 [Markdown Translation Preview 文档](https://github.com/yhay81/markdown-translation-preview)
 
-## 其他 OpenAI 兼容客户端
+### 其他 OpenAI 兼容客户端
 
 使用 Base URL `http://127.0.0.1:18080/v1`，模型 `Index-Translate-35B-A3B`。客户端要求填写 API Key 时使用 `index`。只接受完整 URL 的客户端使用 `/v1/chat/completions` 地址。
 
